@@ -1,0 +1,21 @@
+/*
+Theme Name: Arka Beauty | آرکا بیوتی
+Theme URI: https://arkabeauty.ir
+Author: Arka Studio
+Author URI: https://arkabeauty.ir
+Description: قالب حرفه‌ای فروشگاه لوازم آرایشی، مراقبت از پوست و عطر «آرکا بیوتی» با ۳ دموی کاملاً مجزا و ایزوله (ادیتوریال مدرن، مارکت جامع، آکوا لیکویید گلس)، سازگار با ووکامرس و ویرایشگر المنتور (دسته اختصاصی آرکا استودیو با پشتیبانی کانتینرهای تو در تو)، سبد خرید و تسویه حساب اختصاصی، پروفایل کاربری پیشرفته و ایمپورتر ایزوله هر دمو.
+Version: 1.0.0
+Requires at least: 6.3
+Tested up to: 6.7
+Requires PHP: 8.0
+Text Domain: arka-beauty
+Tags: e-commerce, woocommerce, elementor, rtl-language-support, cosmetics, beauty, custom-header, custom-menu
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/* Base typography & RTL defaults — theme styles are loaded cleanly via assets/css/ */
+body {
+  direction: rtl;
+  text-align: right;
+}

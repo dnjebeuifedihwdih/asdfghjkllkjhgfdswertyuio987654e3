@@ -1,0 +1,548 @@
+/* Arka Beauty Core RTL Stylesheet */
+:root {
+	--arka-bg: #FBF8F4;
+	--arka-surface: #FFFFFF;
+	--arka-text: #17120F;
+	--arka-muted: rgba(23, 18, 15, 0.65);
+	--arka-border: rgba(23, 18, 15, 0.1);
+	--arka-accent: #C82854;
+	--arka-dark: #17120F;
+	--arka-radius: 22px;
+	--arka-shadow: 0 20px 50px -24px rgba(17, 17, 19, 0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { direction: rtl; scroll-behavior: smooth; }
+body.arka-demo-active {
+	margin: 0;
+	font-family: 'Vazirmatn', 'Plus Jakarta Sans', system-ui, sans-serif;
+	background: var(--arka-bg);
+	color: var(--arka-text);
+	line-height: 1.65;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
+}
+:where(img) { max-width: 100%; height: auto; display: block; }
+:where(a) { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
+
+.arka-container { max-width: 1360px; margin-inline: auto; padding-inline: 20px; }
+.arka-sec-pad { padding-block: 42px; }
+.arka-kicker { display: inline-block; font-size: 12px; font-weight: 700; color: var(--arka-accent); margin-bottom: 6px; }
+.arka-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.arka-sec-head h2 { margin: 0; font-size: clamp(22px, 3vw, 32px); font-weight: 900; line-height: 1.25; }
+.arka-sec-title-center { text-align: center; font-size: 28px; font-weight: 900; margin-bottom: 28px; }
+.arka-link-more { font-size: 13px; font-weight: 700; color: var(--arka-accent); }
+
+/* Standard Page & Archive Fallback Shells */
+.arka-page-shell {
+	padding-block: 36px 56px;
+}
+.arka-page-head {
+	background: var(--arka-surface);
+	border: 1px solid var(--arka-border);
+	border-radius: var(--arka-radius);
+	padding: 24px 28px;
+	margin-bottom: 24px;
+}
+.arka-page-title, .arka-entry-title {
+	margin: 0;
+	font-size: clamp(22px, 3vw, 32px);
+	font-weight: 900;
+	line-height: 1.3;
+	color: var(--arka-text);
+}
+.arka-page-body, .arka-entry-card {
+	background: var(--arka-surface);
+	border: 1px solid var(--arka-border);
+	border-radius: var(--arka-radius);
+	padding: 28px;
+	box-shadow: 0 14px 36px -24px rgba(17, 17, 19, 0.12);
+}
+.arka-entry-card { margin-block: 24px; }
+.arka-entry-header { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--arka-border); }
+.arka-entry-content p { margin-bottom: 14px; line-height: 1.85; color: var(--arka-text); }
+.arka-empty-state {
+	background: var(--arka-surface);
+	border: 1px solid var(--arka-border);
+	border-radius: var(--arka-radius);
+	padding: 56px 24px;
+	text-align: center;
+	margin-block: 36px;
+}
+.arka-empty-state h2 { margin: 0 0 18px; font-size: 22px; font-weight: 900; }
+
+/* Buttons */
+.arka-btn-accent, .arka-btn-primary, .arka-btn-dark, .arka-btn-outline, .arka-btn-light, .arka-btn-ghost {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+	padding: 12px 22px; border-radius: 999px; font-size: 13px; font-weight: 700;
+	cursor: pointer; border: 1px solid transparent; transition: all .22s ease;
+}
+.arka-btn-accent, .arka-btn-primary { background: var(--arka-accent); color: #fff; }
+.arka-btn-accent:hover, .arka-btn-primary:hover { filter: brightness(0.92); transform: translateY(-1px); color: #fff; }
+.arka-btn-dark { background: var(--arka-dark); color: #fff; }
+.arka-btn-dark:hover { background: var(--arka-accent); color: #fff; }
+.arka-btn-outline { background: transparent; border-color: var(--arka-border); color: var(--arka-text); }
+.arka-btn-outline:hover { border-color: var(--arka-text); }
+.arka-btn-light { background: #fff; color: #0B1218; }
+.arka-btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.35); backdrop-filter: blur(12px); }
+
+/* Navigation & Brand */
+.arka-brand-logo { display: inline-flex; align-items: center; gap: 10px; }
+.arka-brand-mark {
+	width: 38px; height: 38px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center;
+	background: var(--arka-accent); color: #fff; font-weight: 900; font-size: 17px;
+}
+.arka-brand-text strong { display: block; font-size: 16px; font-weight: 900; line-height: 1.1; }
+.arka-brand-text small { display: block; font-size: 9px; letter-spacing: 0.12em; opacity: 0.6; font-family: 'Plus Jakarta Sans', sans-serif; }
+.arka-menu-list { display: flex; list-style: none; margin: 0; padding: 0; gap: 20px; align-items: center; flex-wrap: wrap; }
+.arka-menu-list a { font-size: 13px; font-weight: 600; opacity: 0.85; transition: opacity .2s, color .2s; }
+.arka-menu-list a:hover { opacity: 1; color: var(--arka-accent); }
+.arka-hdr-actions { display: flex; align-items: center; gap: 8px; }
+.arka-icon-pill {
+	width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--arka-border);
+	background: var(--arka-surface); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.arka-cart-pill {
+	display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+	background: var(--arka-dark); color: #fff; border: 0; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.arka-cart-count-badge {
+	min-width: 22px; height: 22px; padding-inline: 6px; border-radius: 999px;
+	background: var(--arka-accent); color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* Grids & Product Cards */
+.arka-products-grid-4, ul.products.columns-4 {
+	display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+	list-style: none; margin: 0; padding: 0;
+}
+.arka-products-grid-3, ul.products.columns-3 {
+	display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+	list-style: none; margin: 0; padding: 0;
+}
+.arka-combo-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.arka-brands-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.arka-stories-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+.arka-pcard {
+	background: var(--arka-surface); border: 1px solid var(--arka-border); border-radius: var(--arka-radius);
+	overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease;
+}
+.arka-pcard:hover { transform: translateY(-4px); box-shadow: var(--arka-shadow); }
+.arka-pcard__media { position: relative; aspect-ratio: 4 / 4.4; overflow: hidden; background: #F5F3F0; }
+.arka-pcard__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.arka-pcard:hover .arka-pcard__media img { transform: scale(1.04); }
+.arka-pcard__badge {
+	position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px;
+	background: var(--arka-accent); color: #fff; font-size: 11px; font-weight: 800;
+}
+.arka-pcard__wish {
+	position: absolute; top: 10px; left: 10px; width: 32px; height: 32px; border-radius: 999px;
+	border: 1px solid rgba(0,0,0,0.08); background: rgba(255,255,255,0.9); cursor: pointer; font-size: 15px;
+}
+.arka-pcard__wish.is-wished { background: var(--arka-accent); color: #fff; border-color: transparent; }
+.arka-pcard__body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.arka-pcard__meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--arka-muted); }
+.arka-pcard__title { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.45; }
+.arka-pcard__swatches { display: flex; gap: 5px; }
+.arka-swatch-dot { width: 14px; height: 14px; border-radius: 999px; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.15); display: inline-block; }
+.arka-pcard__foot { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--arka-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.arka-pcard__price del { display: block; font-size: 11px; color: var(--arka-muted); }
+.arka-pcard__price strong { font-size: 14px; font-weight: 900; }
+.arka-pcard__add {
+	padding: 7px 12px; border-radius: 999px; background: var(--arka-dark); color: #fff; font-size: 12px; font-weight: 700;
+}
+.arka-pcard__add:hover { background: var(--arka-accent); }
+
+/* Stories Tile & Combos & Brands */
+.arka-story-tile {
+	display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 20px;
+	background: var(--arka-surface); border: 1px solid var(--arka-border); cursor: pointer; text-align: right;
+}
+.arka-story-tile__thumb { width: 56px; height: 56px; border-radius: 999px; padding: 2px; border: 2px solid var(--arka-accent); overflow: hidden; flex-shrink: 0; }
+.arka-story-tile__thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px; }
+.arka-story-tile__text strong { display: block; font-size: 13px; }
+.arka-story-tile__text small { font-size: 11px; color: var(--arka-muted); }
+
+.arka-combo-card { border-radius: 26px; padding: 22px; border: 1px solid var(--arka-border); display: flex; flex-direction: column; gap: 12px; }
+.arka-combo-card__off { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--arka-accent); color: #fff; font-size: 11px; font-weight: 800; }
+.arka-combo-card__thumbs { display: flex; gap: 10px; justify-content: center; padding-block: 8px; }
+.arka-combo-card__thumbs img { width: 92px; height: 104px; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 24px -10px rgba(0,0,0,0.2); }
+.arka-fan-1 { transform: rotate(-4deg); }
+.arka-fan-2 { transform: rotate(4deg); }
+.arka-combo-card__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+
+.arka-brand-card {
+	display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 22px;
+	background: var(--arka-surface); border: 1px solid var(--arka-border); transition: transform .2s;
+}
+.arka-brand-card:hover { transform: translateY(-3px); }
+.arka-brand-card img { width: 78px; height: 78px; object-fit: cover; border-radius: 16px; flex-shrink: 0; }
+.arka-brand-card h3 { margin: 2px 0 4px; font-size: 16px; }
+.arka-brand-card small { font-size: 10px; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--arka-accent); font-weight: 700; }
+.arka-brand-card p { margin: 0; font-size: 12px; color: var(--arka-muted); }
+
+/* Routine box */
+.arka-routine-box { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; background: var(--arka-surface); border: 1px solid var(--arka-border); border-radius: 28px; padding: 28px; align-items: center; }
+.arka-routine-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.arka-routine-tabs button { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--arka-border); background: transparent; cursor: pointer; font-weight: 700; }
+.arka-routine-tabs button.is-active { background: var(--arka-dark); color: #fff; border-color: transparent; }
+.arka-routine-step { padding: 12px 14px; border-radius: 14px; background: var(--arka-bg); margin-bottom: 10px; }
+.arka-routine-step p { margin: 4px 0 0; font-size: 13px; color: var(--arka-muted); }
+.arka-routine-box__visual img { border-radius: 22px; width: 100%; aspect-ratio: 4/4.2; object-fit: cover; }
+
+.arka-shelf-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.arka-shelf-tabs button { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--arka-border); background: var(--arka-surface); font-size: 12px; font-weight: 700; cursor: pointer; }
+.arka-shelf-tabs button.is-active { background: var(--arka-dark); color: #fff; border-color: transparent; }
+
+/* Standard Contact / FAQ / Quiz */
+.arka-contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: start; }
+.arka-contact-info, .arka-contact-form, .arka-quiz-card {
+	background: var(--arka-surface); border: 1px solid var(--arka-border); border-radius: var(--arka-radius); padding: 26px;
+}
+.arka-contact-info ul { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+.arka-contact-form label, .arka-skin-form label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 14px; }
+.arka-contact-form input, .arka-contact-form textarea, .arka-skin-form input, .arka-skin-form select,
+.woocommerce input.input-text, .woocommerce select, .woocommerce textarea,
+.woocommerce-page input.input-text, .woocommerce-page select, .woocommerce-page textarea {
+	width: 100%; margin-top: 6px; padding: 11px 14px; border-radius: 14px;
+	border: 1px solid var(--arka-border); background: var(--arka-bg); color: var(--arka-text);
+	font-size: 13px;
+}
+.arka-faq-list { max-width: 820px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px; }
+.arka-faq-item { background: var(--arka-surface); border: 1px solid var(--arka-border); border-radius: 18px; padding: 16px 20px; }
+.arka-faq-item summary { font-weight: 800; cursor: pointer; }
+.arka-faq-item p { margin: 10px 0 0; font-size: 13px; color: var(--arka-muted); line-height: 1.8; }
+.arka-quiz-options { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.arka-quiz-options button { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--arka-border); background: var(--arka-bg); cursor: pointer; font-weight: 700; }
+.arka-quiz-options button.is-active { background: var(--arka-accent); color: #fff; border-color: transparent; }
+.arka-quiz-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-radius: 16px; background: var(--arka-bg); }
+
+/* WooCommerce Notices, Ordering, Pagination, Tables & Checkout Complete Styling */
+.woocommerce-notices-wrapper { margin-bottom: 18px; }
+.woocommerce-message, .woocommerce-info, .woocommerce-error {
+	background: var(--arka-surface);
+	border: 1px solid var(--arka-border);
+	border-right: 4px solid var(--arka-accent);
+	border-radius: 16px;
+	padding: 14px 18px;
+	margin-bottom: 16px;
+	font-size: 13px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	list-style: none;
+}
+.woocommerce-message a.button, .woocommerce-info a.button {
+	padding: 6px 14px;
+	border-radius: 999px;
+	background: var(--arka-accent);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.arka-shop-banner { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 26px; border-radius: 24px; background: var(--arka-surface); border: 1px solid var(--arka-border); margin-bottom: 24px; flex-wrap: wrap; }
+.arka-shop-banner h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 900; }
+.arka-shop-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.woocommerce-ordering select {
+	padding: 9px 14px;
+	border-radius: 999px;
+	border: 1px solid var(--arka-border);
+	background: var(--arka-surface);
+	color: var(--arka-text);
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+}
+.woocommerce-result-count { font-size: 12px; color: var(--arka-muted); margin: 0 0 14px; }
+.arka-filter-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.arka-filter-pill {
+	display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+	background: var(--arka-surface); border: 1px solid var(--arka-border); font-size: 12px; font-weight: 700;
+}
+.arka-filter-pill.is-active { background: var(--arka-dark); color: #fff; border-color: transparent; }
+
+.woocommerce-pagination { margin-top: 32px; display: flex; justify-content: center; }
+.woocommerce-pagination ul.page-numbers { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.woocommerce-pagination ul.page-numbers li a,
+.woocommerce-pagination ul.page-numbers li span {
+	min-width: 38px; height: 38px; padding-inline: 12px; border-radius: 999px;
+	display: inline-flex; align-items: center; justify-content: center;
+	background: var(--arka-surface); border: 1px solid var(--arka-border); font-size: 13px; font-weight: 700;
+}
+.woocommerce-pagination ul.page-numbers li span.current,
+.woocommerce-pagination ul.page-numbers li a:hover {
+	background: var(--arka-accent); color: #fff; border-color: transparent;
+}
+
+/* WooCommerce Cart, Checkout, Shop & Single Product */
+.arka-wc-step-bar { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px; margin-bottom: 24px; border-radius: 999px; background: var(--arka-surface); border: 1px solid var(--arka-border); font-size: 13px; font-weight: 700; flex-wrap: wrap; }
+.arka-wc-step-bar .is-active { color: var(--arka-accent); }
+.arka-free-ship-card { background: var(--arka-surface); border: 1px solid var(--arka-border); border-radius: 18px; padding: 16px 20px; margin-bottom: 24px; }
+.arka-free-ship-card__head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+.arka-free-ship-bar__track { height: 8px; border-radius: 999px; background: rgba(0,0,0,0.08); overflow: hidden; }
+.arka-free-ship-bar__track span { display: block; height: 100%; background: var(--arka-accent); border-radius: 999px; }
+
+.arka-wc-cart-grid, .arka-wc-checkout-grid { display: grid; grid-template-columns: 1.45fr 0.95fr; gap: 24px; align-items: start; }
+.arka-wc-cart-items-col { display: flex; flex-direction: column; gap: 12px; }
+.arka-wc-cart-item {
+	display: grid; grid-template-columns: 82px 1fr 90px 110px 32px; gap: 14px; align-items: center;
+	background: var(--arka-surface); border: 1px solid var(--arka-border); border-radius: 20px; padding: 14px;
+}
+.arka-wc-cart-item__img img { width: 82px; height: 92px; object-fit: cover; border-radius: 14px; }
+.arka-wc-cart-item__meta h3 { margin: 2px 0; font-size: 14px; font-weight: 800; }
+.arka-wc-cart-item__unit { font-size: 12px; color: var(--arka-muted); }
+.arka-wc-cart-item__subtotal { font-weight: 900; font-size: 14px; }
+.arka-wc-cart-item__remove a { display: inline-flex; width: 28px; height: 28px; border-radius: 999px; align-items: center; justify-content: center; background: rgba(0,0,0,0.05); }
+.arka-wc-cart-toolbar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.arka-wc-coupon-box { display: flex; gap: 8px; align-items: center; flex: 1; max-width: 380px; }
+.arka-wc-coupon-box input.input-text { margin-top: 0; }
+.arka-wc-summary-card, .arka-wc-checkout-card {
+	background: var(--arka-surface); border: 1px solid var(--arka-border); border-radius: 24px; padding: 24px;
+}
+.arka-wc-summary-card h2, .arka-wc-checkout-card h2 { margin: 0 0 16px; font-size: 18px; font-weight: 900; }
+.arka-wc-checkout-card--sticky { position: sticky; top: 90px; }
+.arka-wc-trust-badges { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--arka-border); font-size: 12px; color: var(--arka-muted); }
+.arka-wc-empty-box { text-align: center; padding: 56px 24px; background: var(--arka-surface); border-radius: 28px; border: 1px solid var(--arka-border); }
+.arka-wc-empty-actions { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+
+/* Cart Totals Table & Checkout Payment Box */
+table.shop_table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
+table.shop_table th, table.shop_table td {
+	padding: 11px 6px;
+	border-bottom: 1px dashed var(--arka-border);
+	text-align: right;
+	vertical-align: top;
+}
+table.shop_table td { text-align: left; font-weight: 700; }
+table.shop_table tr.order-total th, table.shop_table tr.order-total td {
+	font-size: 15px;
+	font-weight: 900;
+	border-bottom: 0;
+	color: var(--arka-accent);
+}
+.wc-proceed-to-checkout { margin-top: 14px; }
+.wc-proceed-to-checkout a.checkout-button {
+	display: flex; align-items: center; justify-content: center; width: 100%;
+	padding: 13px 20px; border-radius: 999px; background: var(--arka-accent); color: #fff;
+	font-size: 14px; font-weight: 800; transition: filter .2s;
+}
+.wc-proceed-to-checkout a.checkout-button:hover { filter: brightness(0.92); color: #fff; }
+
+.woocommerce-billing-fields__field-wrapper, .woocommerce-shipping-fields__field-wrapper {
+	display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.woocommerce-billing-fields__field-wrapper .form-row-wide,
+.woocommerce-shipping-fields__field-wrapper .form-row-wide,
+#order_comments_field { grid-column: 1 / -1; }
+.woocommerce form .form-row label { display: block; font-size: 12px; font-weight: 700; }
+.woocommerce-checkout #payment { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--arka-border); }
+ul.wc_payment_methods { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.wc_payment_methods li { padding: 12px 14px; border-radius: 14px; background: var(--arka-bg); border: 1px solid var(--arka-border); font-size: 13px; }
+ul.wc_payment_methods li label { font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.payment_box { margin-top: 8px; font-size: 12px; color: var(--arka-muted); line-height: 1.7; }
+.place-order button#place_order {
+	width: 100%; padding: 14px 22px; border-radius: 999px; border: 0;
+	background: var(--arka-dark); color: #fff; font-size: 14px; font-weight: 900; cursor: pointer;
+	transition: background .2s;
+}
+.place-order button#place_order:hover { background: var(--arka-accent); }
+
+/* Single Product Controls */
+.arka-single-product-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 32px; background: var(--arka-surface); border: 1px solid var(--arka-border); border-radius: 28px; padding: 28px; align-items: center; }
+.arka-single-product-media img { border-radius: 22px; width: 100%; aspect-ratio: 4/4.3; object-fit: cover; }
+.arka-single-price { font-size: 22px; font-weight: 900; color: var(--arka-accent); margin-block: 10px; }
+.arka-single-shades { margin-block: 16px; }
+.arka-single-shades__row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.arka-shade-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--arka-border); background: var(--arka-bg); cursor: pointer; font-size: 12px; }
+.arka-shade-chip.is-active { border-color: var(--arka-accent); }
+.arka-single-cart-form form.cart { display: flex; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.arka-single-cart-form .quantity input.qty { width: 82px; margin-top: 0; text-align: center; font-weight: 800; }
+.single_add_to_cart_button {
+	padding: 12px 26px; border-radius: 999px; border: 0; background: var(--arka-dark); color: #fff;
+	font-size: 13px; font-weight: 800; cursor: pointer; transition: background .2s;
+}
+.single_add_to_cart_button:hover { background: var(--arka-accent); }
+
+/* Custom My Account Portal */
+.arka-account-hero { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 28px; border-radius: 28px; background: var(--arka-surface); border: 1px solid var(--arka-border); margin-bottom: 24px; flex-wrap: wrap; }
+.arka-loyalty-badge { padding: 16px 22px; border-radius: 20px; background: var(--arka-dark); color: #fff; display: flex; flex-direction: column; gap: 4px; }
+.arka-loyalty-badge span { font-size: 11px; color: #F5C3D2; }
+.arka-account-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
+.arka-account-nav ul { list-style: none; margin: 0; padding: 10px; background: var(--arka-surface); border: 1px solid var(--arka-border); border-radius: 22px; display: flex; flex-direction: column; gap: 6px; }
+.arka-account-nav li a { display: block; padding: 10px 14px; border-radius: 14px; font-size: 13px; font-weight: 700; }
+.arka-account-nav li.is-active a, .arka-account-nav li a:hover { background: var(--arka-accent); color: #fff; }
+.arka-account-stats-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.arka-acc-stat, .arka-acc-welcome-panel, .arka-order-card, .arka-auth-card {
+	background: var(--arka-surface); border: 1px solid var(--arka-border); border-radius: 22px; padding: 20px;
+}
+.arka-acc-stat strong { display: block; font-size: 20px; margin-block: 6px; }
+.arka-acc-stat a { font-size: 12px; color: var(--arka-accent); font-weight: 700; }
+.arka-orders-list { display: flex; flex-direction: column; gap: 12px; }
+.arka-order-card__top, .arka-order-card__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.arka-order-status { padding: 4px 12px; border-radius: 999px; background: rgba(200, 40, 84, 0.12); color: var(--arka-accent); font-size: 12px; font-weight: 800; }
+.arka-auth-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.arka-auth-header { text-align: center; margin-bottom: 24px; }
+
+/* Slide-Over Mini Cart Drawer & Modals */
+.arka-drawer-backdrop, .arka-modal-backdrop { position: fixed; inset: 0; background: rgba(11, 18, 24, 0.48); backdrop-filter: blur(6px); z-index: 9990; }
+.arka-cart-drawer {
+	position: fixed; top: 0; left: 0; bottom: 0; width: min(410px, 94vw);
+	background: var(--arka-surface); z-index: 9995; transform: translateX(-105%); transition: transform .3s ease;
+	display: flex; flex-direction: column; box-shadow: 20px 0 60px rgba(0,0,0,0.2);
+}
+.arka-cart-drawer.is-open { transform: translateX(0); }
+.arka-cart-drawer__head { padding: 18px 20px; border-bottom: 1px solid var(--arka-border); display: flex; justify-content: space-between; align-items: center; }
+.arka-drawer-close, .arka-modal-close { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--arka-border); background: transparent; cursor: pointer; }
+.arka-cart-drawer__body { padding: 18px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.arka-drawer-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.arka-drawer-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px; background: var(--arka-bg); }
+.arka-drawer-item img { width: 54px; height: 60px; object-fit: cover; border-radius: 10px; }
+.arka-drawer-item__info { flex: 1; font-size: 13px; }
+.arka-drawer-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--arka-border); }
+.arka-drawer-total { display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 800; }
+.arka-drawer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.arka-modal-backdrop { display: flex; align-items: center; justify-content: center; padding: 20px; }
+.arka-modal-backdrop[hidden] { display: none; }
+.arka-search-panel { width: min(640px, 100%); background: var(--arka-surface); border-radius: 26px; padding: 20px; }
+.arka-search-panel__head { display: flex; gap: 10px; align-items: center; }
+.arka-search-panel__head input { flex: 1; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--arka-border); }
+.arka-search-panel__results { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
+.arka-search-hit { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 14px; background: var(--arka-bg); }
+.arka-search-hit img { width: 46px; height: 46px; object-fit: cover; border-radius: 10px; }
+.arka-story-modal-card { position: relative; width: min(400px, 100%); border-radius: 28px; overflow: hidden; background: #111; color: #fff; }
+.arka-story-modal-card img { width: 100%; aspect-ratio: 9/13; object-fit: cover; }
+.arka-story-modal-close { position: absolute; top: 14px; left: 14px; width: 34px; height: 34px; border-radius: 999px; border: 0; background: rgba(0,0,0,0.55); color: #fff; cursor: pointer; }
+.arka-story-modal-caption { position: absolute; inset-inline: 0; bottom: 0; padding: 24px; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.85)); }
+
+/* Shared Footer grid */
+.arka-ftr-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+.arka-ftr-grid ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.arka-ftr-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14); display: flex; justify-content: space-between; font-size: 12px; opacity: 0.78; flex-wrap: wrap; gap: 10px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+	.arka-products-grid-4, ul.products.columns-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.arka-combo-grid-3, .arka-brands-grid-3, .arka-account-stats-3, .arka-ftr-grid { grid-template-columns: 1fr 1fr; }
+	.arka-wc-cart-grid, .arka-wc-checkout-grid, .arka-account-layout, .arka-routine-box, .arka-contact-grid, .arka-single-product-grid, .arka-auth-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+	.arka-products-grid-4, ul.products.columns-4, .arka-combo-grid-3, .arka-brands-grid-3, .arka-stories-grid-4, .arka-account-stats-3, .arka-ftr-grid { grid-template-columns: 1fr; }
+	.arka-wc-cart-item { grid-template-columns: 68px 1fr; }
+	.woocommerce-billing-fields__field-wrapper, .woocommerce-shipping-fields__field-wrapper { grid-template-columns: 1fr; }
+	.arka-hdr-nav { display: none; }
+}
+
+/* ============================================================================
+   Elementor Global Kit Overrides + Image Aspect-Ratio & Nested Flexbox Parity
+   ============================================================================ */
+body.arka-demo-active .elementor,
+body.arka-demo-active .elementor-widget-container,
+body.arka-demo-active .elementor-heading-title,
+body.arka-demo-active .elementor-text-editor,
+body.arka-demo-active .elementor-widget {
+	font-family: 'Vazirmatn', 'Plus Jakarta Sans', system-ui, sans-serif;
+	--e-global-typography-primary-font-family: 'Vazirmatn';
+	--e-global-typography-secondary-font-family: 'Vazirmatn';
+	--e-global-typography-text-font-family: 'Vazirmatn';
+	--e-global-typography-accent-font-family: 'Vazirmatn';
+}
+
+body.arka-demo-active .e-con {
+	--widgets-spacing: 0px;
+	--flex-gap: 0px;
+	min-width: 0;
+}
+body.arka-demo-active .e-con > .e-con-inner {
+	min-width: 0;
+	width: 100%;
+	gap: 0;
+}
+body.arka-demo-active .e-con .elementor-widget {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	margin-block-end: 0;
+}
+body.arka-demo-active .e-con .elementor-widget-container {
+	width: 100%;
+	min-width: 0;
+}
+
+/* Horizontal Header & Footer Elementor Container Rows (allow movable side-by-side widgets) */
+body.arka-demo-active .e-con.arka-hf-row {
+	width: 100%;
+	min-width: 0;
+}
+body.arka-demo-active .e-con.arka-hf-row > .e-con-inner > .elementor-widget,
+body.arka-demo-active .e-con.arka-hf-row > .elementor-widget {
+	width: auto;
+	flex: 0 1 auto;
+	min-width: 0;
+}
+body.arka-demo-active .e-con.arka-hf-row > .e-con-inner > .elementor-widget.arka-hf-grow,
+body.arka-demo-active .e-con.arka-hf-row > .elementor-widget.arka-hf-grow {
+	flex: 1 1 0%;
+	min-width: 0;
+}
+
+/* Image Cropping & Border-Radius Immunity Against `.elementor img { height: auto; border-radius: 0; }` */
+body.arka-demo-active .elementor img.w-full { width: 100%; max-width: 100%; }
+body.arka-demo-active .elementor img.h-full { height: 100%; }
+body.arka-demo-active .elementor img.object-cover { object-fit: cover; object-position: center; }
+body.arka-demo-active .elementor [class*="aspect-"] {
+	position: relative;
+	display: block;
+	width: 100%;
+	overflow: hidden;
+}
+body.arka-demo-active .elementor [class*="aspect-"] > img,
+body.arka-demo-active .elementor [class*="aspect-"] > a,
+body.arka-demo-active .elementor [class*="aspect-"] > a > img {
+	width: 100%;
+	height: 100%;
+}
+body.arka-demo-active .elementor [class*="aspect-"] > img,
+body.arka-demo-active .elementor [class*="aspect-"] > a > img {
+	object-fit: cover;
+	object-position: center;
+	display: block;
+}
+body.arka-demo-active .elementor img.rounded-lg { border-radius: 0.5rem; }
+body.arka-demo-active .elementor img.rounded-xl { border-radius: 0.75rem; }
+body.arka-demo-active .elementor img.rounded-2xl { border-radius: 1rem; }
+body.arka-demo-active .elementor img.rounded-full { border-radius: 9999px; }
+
+/* Header & Footer Template Builder Shell */
+body.arka-demo-active .arka-elementor-header-wrap { position: relative; z-index: 60; }
+body.arka-demo-active .arka-elementor-header-wrap .e-con.arka-hf-sticky {
+	position: sticky;
+	top: 0;
+	z-index: 60;
+}
+body.arka-demo-active .arka-elementor-header-wrap .e-con.arka-hf-sticky-float {
+	position: sticky;
+	top: 12px;
+	z-index: 60;
+}
+body.arka-demo-active .arka-elementor-footer-wrap { position: relative; z-index: 20; }
+
+/* Elementor Nested Flexbox Stage Safeguards */
+.e-con.js-arka-hero-scope { overflow: visible; }
+.e-con.js-arka-glass-stage {
+	position: relative;
+	background-color: #0B1218;
+	max-width: min(1408px, calc(100% - 24px));
+	margin-inline: auto;
+}
+.e-con.js-arka-glass-stage > .e-con,
+.e-con.js-arka-glass-stage > .e-con-inner {
+	position: relative;
+	z-index: 2;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "آرکا بیوتی | Arka Beauty",
+  "description": "فروشگاه تخصصی و لوکس لوازم آرایشی، مراقبت از پوست و عطر آرکا بیوتی با سه تجربه طراحی متفاوت: مدرن، کلاسیک و لیکویید گلس.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Vazirmatn", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-modern-display: "Lalezar", "Vazirmatn", sans-serif;
+    --font-classic-display: "Amiri", "Vazirmatn", serif;
+    --font-classic-latin: "Cormorant Garamond", serif;
+    --font-latin-sans: "Plus Jakarta Sans", sans-serif;
+  }
+
+  html {
+    direction: rtl;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    font-feature-settings: "ss01" on;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/* Typography helpers */
+.font-modern-display {
+  font-family: var(--font-modern-display);
+}
+.font-classic-display {
+  font-family: var(--font-classic-display);
+}
+.font-classic-latin {
+  font-family: var(--font-classic-latin);
+}
+.font-latin-sans {
+  font-family: var(--font-latin-sans);
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+.text-balance {
+  text-wrap: balance;
+}
+
+/* View Transitions API smooth 2D morph */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Liquid Glass real layered surface system */
+.aqua-glass {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.85),
+    inset -1px -1px 0 rgba(159, 227, 224, 0.28),
+    0 18px 40px -16px rgba(16, 20, 24, 0.16),
+    0 0 0 0.5px rgba(201, 167, 255, 0.18);
+  -webkit-backdrop-filter: blur(20px) saturate(165%) brightness(1.04);
+  backdrop-filter: blur(20px) saturate(165%) brightness(1.04);
+}
+
+.aqua-glass-dark {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 20, 24, 0.68) 0%,
+    rgba(22, 30, 38, 0.52) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.35),
+    0 20px 44px -16px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+
+.aqua-glass-refract {
+  filter: url(#liquid-refract);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .aqua-glass {
+    background: rgba(250, 252, 253, 0.94);
+  }
+  .aqua-glass-dark {
+    background: rgba(16, 20, 24, 0.94);
+  }
+}
+
+/* Reduced transparency & high contrast & reduced motion */
+@media (prefers-reduced-transparency: reduce) {
+  .aqua-glass {
+    background: rgba(252, 253, 255, 0.95) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .aqua-glass-dark {
+    background: rgba(16, 20, 24, 0.95) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Marquee 2D keyframes */
+@keyframes marquee-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 30s linear infinite;
+}
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slow-spin-2d {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-2d {
+  animation: slow-spin-2d 18s linear infinite;
+}
+
+/* Scalloped divider & torn-paper mask utilities */
+.scallop-top {
+  mask-image: radial-gradient(circle at 16px 0px, transparent 10px, black 10.5px);
+  mask-size: 32px 100%;
+  mask-repeat: repeat-x;
+}
+
+/* Hide scrollbar cleanly where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
